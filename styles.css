@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1C1410;
+  --bg-card: #FAF6F0;
+  --bg-parchment: #F0E9DC;
+  --accent: #F5A623;
+  --accent-dark: #D4891A;
+  --accent-light: #FDE8BC;
+  --green: #3D7A4A;
+  --text-dark: #1C1410;
+  --text-muted: #7A6E65;
+  --text-light: #FAF6F0;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.18);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.28);
+  --transition: all 0.25s ease;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-light);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── CONTAINER ── */
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.4rem;
+  line-height: 1.15;
+}
+
+h1 i {
+  margin-right: 12px;
+  font-size: 2.4rem;
+  vertical-align: middle;
+}
+
+header p {
+  font-size: 1rem;
+  color: var(--text-light);
+  opacity: 0.55;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ── API CREDIT ── */
+.api-link {
+  text-align: center;
+  padding: 0.6rem 0 2rem;
+  color: var(--text-light);
+  opacity: 0.35;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.api-link a {
+  color: var(--accent);
+  text-decoration: none;
+  opacity: 1;
+  transition: var(--transition);
+}
+
+.api-link a:hover {
+  text-decoration: underline;
+}
+
+/* ── SEARCH ── */
+.search-container {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(245,166,35,0.25);
+  border-radius: calc(var(--radius) + 2px);
+  padding: 6px 6px 6px 16px;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.97rem;
+  outline: none;
+  padding: 6px 0;
+  caret-color: var(--accent);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(250,246,240,0.35);
+}
+
+button#search-btn {
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+button#search-btn:hover {
+  background-color: var(--accent-dark);
+}
+
+/* ── RESULT HEADING ── */
+#result-heading {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--text-light);
+  opacity: 0.85;
+}
+
+/* ── MEALS GRID ── */
+.meals-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── MEAL CARD ── */
+.meal {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.meal:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.meal img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.meal:hover img {
+  transform: scale(1.04);
+}
+
+.meal-info {
+  padding: 1rem 1.1rem 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-card);
+}
+
+.meal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+.meal-category {
+  display: inline-block;
+  background-color: var(--accent-light);
+  color: var(--accent-dark);
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+/* ── ERROR ── */
+#error-container {
+  background-color: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--accent);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── MEAL DETAILS VIEW ── */
+#meal-details {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 2rem;
+  margin: 1rem 0;
+  color: var(--text-dark);
+}
+
+#back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+  background-color: transparent;
+  color: var(--accent-dark);
+  border: 1.5px solid var(--accent);
+  padding: 8px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#back-btn:hover {
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border-color: var(--accent);
+}
+
+.meal-details-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.meal-details-img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius);
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.meal-details-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.meal-details-category {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.meal-details-category span {
+  background-color: var(--accent-light);
+  color: var(--accent-dark);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── INGREDIENTS ── */
+.ingredients-list {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.ingredients-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background-color: var(--bg-parchment);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.ingredients-list li i {
+  color: var(--green);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ── INSTRUCTIONS ── */
+.meal-details-instructions {
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+  width: 100%;
+  max-width: 680px;
+  color: var(--text-dark);
+}
+
+.meal-details-instructions h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-dark);
+}
+
+/* ── YOUTUBE BUTTON ── */
+.youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ff0000;
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  transition: var(--transition);
+}
+
+.youtube-link:hover {
+  background-color: #cc0000;
+  transform: translateY(-1px);
+}
+
+/* ── HIDDEN ── */
+.hidden {
+  display: none;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .search-container {
+    flex-direction: column;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  button#search-btn {
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .meals-container {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-details-img {
+    max-width: 100%;
+  }
+
+  .ingredients-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #meal-details {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
